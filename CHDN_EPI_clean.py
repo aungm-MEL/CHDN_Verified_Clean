@@ -847,11 +847,11 @@ def _write_rows_sheet(out_wb, sheet_name: str, columns: list[str], rows: list[di
         ws.append([row.get(col_name) for col_name in columns])
 
 
-def _standardize_period_headers(workbook) -> None:
+def _rename_period_headers(workbook) -> None:
     for ws in workbook.worksheets:
         for cell in ws[1]:
             if isinstance(cell.value, str) and cell.value.strip().casefold() == "period":
-                cell.value = "Period"
+                cell.value = "Year"
 
 
 def _build_indicator_target_columns(year: int, indicator_name: str) -> dict[str, float | None]:
@@ -1201,7 +1201,7 @@ def build_clean_sheet(
         print(f"WARNING: Pregnancy source sheet not found: {pregnancy_source_sheet_name}")
 
     created_templates = _add_default_template_sheets(out_wb)
-    _standardize_period_headers(out_wb)
+    _rename_period_headers(out_wb)
 
     try:
         out_wb.save(output_path)
