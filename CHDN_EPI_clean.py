@@ -966,7 +966,7 @@ def _add_default_template_sheets(out_wb) -> list[str]:
             "Period": year,
             "Organization ": "CHDN",
             "Project Name": "REACH-KK",
-            "Indicator": "ALOD cumulative",
+            "Indicator": "At least one dose under 5-yr-old",
             "Annual Target": _build_annual_target_column(year, "At least one dose under 5-yr-old"),
             "Annual U1 Male": None,
             "Annaul U1 Female": None,
